@@ -222,25 +222,43 @@ async function OrganizationContent({ params }: Props) {
         </div>
 
         <nav className="space-y-2">
-          {navItems.map((item, index) => (
-            <div
-              key={item.name}
-              className={`flex items-center gap-3 rounded-lg px-3 py-3 text-sm ${
-                index === 0
-                  ? "bg-[#16352f] text-[#43d5b1]"
-                  : "muted"
-              }`}
-            >
-              <item.icon size={17}/>
-              <span className="flex-1">{item.name}</span>
-              {index !== 0 && (
-                <span className="text-[9px] uppercase">
-                  Planned
-                </span>
-              )}
-            </div>
-          ))}
-        </nav>
+  {navItems.map((item, index) => {
+    const routes: Record<number, string> = {
+      0: "",
+      1: "/company",
+      2: "/manufacturing",
+      3: "/products"
+    };
+
+    if (index in routes) {
+      return (
+        <Link
+          key={item.name}
+          href={`/workspace/${organizationId}${routes[index]}`}
+          className={`flex items-center gap-3 rounded-lg px-3 py-3 text-sm ${
+            index === 0
+              ? "bg-[#16352f] text-[#43d5b1]"
+              : "muted hover:bg-white/5 hover:text-white"
+          }`}
+        >
+          <item.icon size={17}/>
+          <span className="flex-1">{item.name}</span>
+        </Link>
+      );
+    }
+
+    return (
+      <div
+        key={item.name}
+        className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm muted"
+      >
+        <item.icon size={17}/>
+        <span className="flex-1">{item.name}</span>
+        <span className="text-[9px] uppercase">Planned</span>
+      </div>
+    );
+  })}
+</nav>
 
         <Link
           href="/workspace"
@@ -431,3 +449,4 @@ export default function OrganizationPage(props: Props) {
     </Suspense>
   );
 }
+
