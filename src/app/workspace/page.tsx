@@ -59,7 +59,7 @@ async function WorkspaceContent() {
 
         <div className="grid md:grid-cols-3 gap-5 mt-10">
           {organizations.map(org => (
-            <div key={org.id} className="panel p-6">
+            <Link key={org.id} href={`/workspace/${org.id}`} className="panel p-6 block transition-all hover:border-teal-400 hover:-translate-y-1">
               <Building2 className="accent mb-5" size={28}/>
               <h2 className="text-xl font-bold">{org.name}</h2>
               <p className="muted capitalize mt-2">
@@ -71,9 +71,9 @@ async function WorkspaceContent() {
                 Country: {org.country_code}
               </p>
               <p className="accent text-xs mt-6">
-                Organisation registered
+                Open organisation workspace
               </p>
-            </div>
+            </Link>
           ))}
         </div>
 
@@ -105,4 +105,6 @@ export default function WorkspacePage() {
     </Suspense>
   );
 }
+
+
 
