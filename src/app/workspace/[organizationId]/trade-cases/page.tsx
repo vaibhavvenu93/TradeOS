@@ -144,7 +144,12 @@ async function TradeCasesContent({ params }: Props) {
                 {records.map(trade => (
                   <tr key={trade.id} className="border-b border-[#243244]">
                     <td className="px-3 py-5">
-                      <p className="font-medium">{trade.title}</p>
+                      <Link
+  href={`/workspace/${organizationId}/trade-cases/${trade.id}`}
+  className="font-medium text-teal-400 hover:underline"
+>
+  {trade.title}
+</Link>
                       <p className="muted mt-1 text-xs break-all">
                         {trade.reference}
                       </p>
@@ -197,3 +202,4 @@ export default function TradeCasesPage(props: Props) {
     </Suspense>
   );
 }
+

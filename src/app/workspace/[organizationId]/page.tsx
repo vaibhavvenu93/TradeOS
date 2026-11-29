@@ -227,7 +227,8 @@ async function OrganizationContent({ params }: Props) {
       0: "",
       1: "/company",
       2: "/manufacturing",
-      3: "/products"
+      3: "/products",
+      4: "/trade-cases"
     };
 
     if (index in routes) {
@@ -432,7 +433,7 @@ async function OrganizationContent({ params }: Props) {
             No compliance determination has been made.
           </p>
           <div className="flex items-center gap-2 accent text-sm mt-4">
-            Industrial identity is the next implementation
+            Regulatory intelligence is the next implementation
             <ArrowRight size={16}/>
           </div>
         </section>
@@ -449,4 +450,5 @@ export default function OrganizationPage(props: Props) {
     </Suspense>
   );
 }
+
 

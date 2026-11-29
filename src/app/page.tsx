@@ -35,7 +35,7 @@ export default function Home() {
           <Globe2 size={32} className="accent"/>
           <span className="text-2xl font-bold">TradeOS</span>
         </div>
-        <Link href="/dashboard" className="btn-secondary text-sm">
+        <Link href="/workspace" className="btn-secondary text-sm">
           Open workspace <ArrowRight size={16} className="ml-2"/>
         </Link>
       </header>
@@ -55,11 +55,11 @@ export default function Home() {
           moving goods across borders.
         </p>
         <div className="flex flex-wrap gap-4 mt-10">
-          <Link href="/dashboard" className="btn-primary">
+          <Link href="/workspace" className="btn-primary">
             Launch TradeOS <ArrowRight size={18}/>
           </Link>
-          <Link href="/export" className="btn-secondary">
-            Explore export workspace
+          <Link href="/workspace" className="btn-secondary">
+            Access your organisation
           </Link>
         </div>
       </section>
@@ -85,3 +85,4 @@ export default function Home() {
     </main>
   );
 }
+
